@@ -134,11 +134,11 @@ document.getElementById("yesBtn").addEventListener("click", () => {
 function moveNoButton() {
     const rect = noBtn.getBoundingClientRect();
 
-    const maxX = window.innerWidth - rect.width - 20;
-    const maxY = window.innerHeight - rect.height - 20;
+    const maxX = Math.max(10, window.innerWidth - rect.width - 20);
+    const maxY = Math.max(10, window.innerHeight - rect.height - 20);
 
-    const randomX = Math.max(10, Math.random() * maxX);
-    const randomY = Math.max(10, Math.random() * maxY);
+    const randomX = 10 + Math.random() * Math.max(0, maxX - 10);
+    const randomY = 10 + Math.random() * Math.max(0, maxY - 10);
 
     noBtn.style.position = "fixed";
     noBtn.style.left = `${randomX}px`;
@@ -170,6 +170,9 @@ document.getElementById("replayBtn").addEventListener("click", () => {
 });
 
 musicBtn.addEventListener("click", async () => {
+    console.log("Tombol musik diklik");
+    console.log("Alamat musik:", music.currentSrc || music.src);
+
     if (music.paused) {
         try {
             await music.play();
@@ -177,10 +180,12 @@ musicBtn.addEventListener("click", async () => {
             musicLabel.textContent = "Jeda musik";
             musicBtn.setAttribute("aria-label", "Jeda musik");
 
-        } catch (error) {
-            console.error("Musik gagal diputar:", error);
+            console.log("Musik berhasil diputar");
 
-            musicLabel.textContent = "Musik tidak tersedia";
+        } catch (error) {
+            console.error("PLAY ERROR:", error);
+
+            musicLabel.textContent = "Gagal memutar musik";
         }
     } else {
         music.pause();
@@ -197,8 +202,17 @@ music.addEventListener("pause", () => {
     musicBtn.setAttribute("aria-label", "Putar musik");
 });
 
+music.addEventListener("canplay", () => {
+    console.log("File musik berhasil dimuat");
+    musicLabel.textContent = "Putar musik";
+});
+
 music.addEventListener("error", () => {
-    musicLabel.textContent = "Musik tidak tersedia";
+    console.error("AUDIO ERROR:", music.error);
+    console.error("Kode error:", music.error?.code);
+    console.error("Alamat musik:", music.currentSrc);
+
+    musicLabel.textContent = "Musik gagal dimuat";
 });
 
 showPage(0);
