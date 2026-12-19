@@ -24,13 +24,18 @@ function showPage(index) {
     progressFill.style.width = `${((index + 1) / pages.length) * 100}%`;
     progressText.textContent = `${index + 1} / ${pages.length}`;
 
-    if (index === 1) typeIntro();
+    if (index === 1) {
+        typeIntro();
+    }
 
     if (index === 2) {
         document.getElementById("envelopeWrap").classList.add("opened");
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 function typeIntro() {
@@ -121,8 +126,12 @@ function celebrate() {
 
 document.getElementById("yesBtn").addEventListener("click", () => {
     document.getElementById("endingEmoji").textContent = "🥳💗";
-    document.getElementById("endingEyebrow").textContent = "SEBUAH AWAL YANG INDAH!";
-    document.getElementById("endingTitle").textContent = "YEAYYYY!!! 🥳❤️";
+
+    document.getElementById("endingEyebrow").textContent =
+        "SEBUAH AWAL YANG INDAH!";
+
+    document.getElementById("endingTitle").textContent =
+        "YEAYYYY!!! 🥳❤️";
 
     document.getElementById("endingCopy").textContent =
         "Terima kasih sudah menerima perasaanku. Semoga kita bisa menciptakan banyak cerita indah, saling memahami, dan menjaga satu sama lain. Aku senang akhirnya bisa menjadi seseorang yang lebih dekat denganmu. ❤️";
@@ -170,41 +179,40 @@ document.getElementById("replayBtn").addEventListener("click", () => {
 });
 
 musicBtn.addEventListener("click", async () => {
-    console.log("Tombol musik diklik");
-    console.log("Alamat musik:", music.currentSrc || music.src);
-
     if (music.paused) {
         try {
             await music.play();
 
-            musicLabel.textContent = "Jeda musik";
+            musicLabel.textContent = "🔊 Music";
             musicBtn.setAttribute("aria-label", "Jeda musik");
 
-            console.log("Musik berhasil diputar");
+            console.log("Musik berhasil diputar:", music.currentSrc);
 
         } catch (error) {
-            console.error("PLAY ERROR:", error);
+            console.error("Musik gagal diputar:", error);
 
             musicLabel.textContent = "Gagal memutar musik";
         }
     } else {
         music.pause();
+
+        musicLabel.textContent = "♫ Putar musik";
+        musicBtn.setAttribute("aria-label", "Putar musik");
     }
 });
 
 music.addEventListener("play", () => {
-    musicLabel.textContent = "Jeda musik";
+    musicLabel.textContent = "🔊 Music";
     musicBtn.setAttribute("aria-label", "Jeda musik");
 });
 
 music.addEventListener("pause", () => {
-    musicLabel.textContent = "Putar musik";
+    musicLabel.textContent = "♫ Putar musik";
     musicBtn.setAttribute("aria-label", "Putar musik");
 });
 
 music.addEventListener("canplay", () => {
     console.log("File musik berhasil dimuat");
-    musicLabel.textContent = "Putar musik";
 });
 
 music.addEventListener("error", () => {
@@ -212,7 +220,7 @@ music.addEventListener("error", () => {
     console.error("Kode error:", music.error?.code);
     console.error("Alamat musik:", music.currentSrc);
 
-    musicLabel.textContent = "Musik gagal dimuat";
+    musicLabel.textContent = "Musik tidak tersedia";
 });
 
 showPage(0);
