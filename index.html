@@ -17,15 +17,24 @@
 
 <body>
 
-    <div class="ambient" aria-hidden="true" id="ambient"></div>
+    <div class="ambient" id="ambient" aria-hidden="true"></div>
 
     <div class="music-control">
-        <button id="musicBtn" class="music-btn" type="button" aria-label="Putar musik">
+        <button
+            id="musicBtn"
+            class="music-btn"
+            type="button"
+            aria-label="Putar musik"
+        >
             ♫ <span id="musicLabel">Putar musik</span>
         </button>
 
-        <audio id="bgMusic" loop preload="none">
-            <source src="./music.mp3" type="audio/mpeg">
+        <audio
+            id="bgMusic"
+            src="./music.mp3"
+            loop
+            preload="none"
+        >
             Browser kamu tidak mendukung pemutar audio.
         </audio>
     </div>
@@ -41,10 +50,12 @@
                 <div class="progress-track">
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
+
                 <span id="progressText">1 / 5</span>
             </div>
         </header>
 
+        <!-- HALAMAN 1 -->
         <section class="page active" id="page-0">
             <div class="card hero-card">
 
@@ -101,6 +112,7 @@
             </div>
         </section>
 
+        <!-- HALAMAN 2 -->
         <section class="page" id="page-1">
             <div class="card message-card">
 
@@ -130,6 +142,7 @@
             </div>
         </section>
 
+        <!-- HALAMAN 3 -->
         <section class="page" id="page-2">
             <div class="card letter-card">
 
@@ -219,6 +232,7 @@
             </div>
         </section>
 
+        <!-- HALAMAN 4 -->
         <section class="page" id="page-3">
             <div class="card question-card">
 
@@ -252,6 +266,7 @@
             </div>
         </section>
 
+        <!-- HALAMAN 5 -->
         <section class="page" id="page-4">
             <div class="card ending-card">
 
