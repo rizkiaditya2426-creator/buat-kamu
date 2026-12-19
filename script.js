@@ -35,6 +35,7 @@ function showPage(index) {
 
 function typeIntro() {
     const target = document.getElementById("introText");
+
     const message = "Sebenernya aku sudah lama ingin mengatakan ini. Ada perasaan yang selama ini aku simpan, dan sekarang aku ingin kamu mengetahuinya.";
 
     clearInterval(typingTimer);
@@ -46,7 +47,9 @@ function typeIntro() {
         target.textContent += message[i];
         i++;
 
-        if (i >= message.length) clearInterval(typingTimer);
+        if (i >= message.length) {
+            clearInterval(typingTimer);
+        }
     }, 38);
 }
 
@@ -120,15 +123,16 @@ document.getElementById("yesBtn").addEventListener("click", () => {
     document.getElementById("endingEmoji").textContent = "🥳💗";
     document.getElementById("endingEyebrow").textContent = "SEBUAH AWAL YANG INDAH!";
     document.getElementById("endingTitle").textContent = "YEAYYYY!!! 🥳❤️";
-    document.getElementById("endingCopy").textContent = "Terima kasih sudah menerima perasaanku. Semoga kita bisa menciptakan banyak cerita indah, saling memahami, dan menjaga satu sama lain. Aku senang akhirnya bisa menjadi seseorang yang lebih dekat denganmu. ❤️";
+
+    document.getElementById("endingCopy").textContent =
+        "Terima kasih sudah menerima perasaanku. Semoga kita bisa menciptakan banyak cerita indah, saling memahami, dan menjaga satu sama lain. Aku senang akhirnya bisa menjadi seseorang yang lebih dekat denganmu. ❤️";
 
     showPage(4);
     celebrate();
 });
 
 function moveNoButton() {
-    const button = noBtn;
-    const rect = button.getBoundingClientRect();
+    const rect = noBtn.getBoundingClientRect();
 
     const maxX = window.innerWidth - rect.width - 20;
     const maxY = window.innerHeight - rect.height - 20;
@@ -136,13 +140,14 @@ function moveNoButton() {
     const randomX = Math.max(10, Math.random() * maxX);
     const randomY = Math.max(10, Math.random() * maxY);
 
-    button.style.position = "fixed";
-    button.style.left = `${randomX}px`;
-    button.style.top = `${randomY}px`;
-    button.style.zIndex = "9999";
+    noBtn.style.position = "fixed";
+    noBtn.style.left = `${randomX}px`;
+    noBtn.style.top = `${randomY}px`;
+    noBtn.style.zIndex = "9999";
 }
 
 noBtn.addEventListener("mouseenter", moveNoButton);
+
 noBtn.addEventListener("touchstart", event => {
     event.preventDefault();
     moveNoButton();
@@ -168,21 +173,32 @@ musicBtn.addEventListener("click", async () => {
     if (music.paused) {
         try {
             await music.play();
+
             musicLabel.textContent = "Jeda musik";
             musicBtn.setAttribute("aria-label", "Jeda musik");
+
         } catch (error) {
-            musicLabel.textContent = "Musik tidak tersedia";
             console.error("Musik gagal diputar:", error);
+
+            musicLabel.textContent = "Musik tidak tersedia";
         }
     } else {
         music.pause();
-        musicLabel.textContent = "Putar musik";
-        musicBtn.setAttribute("aria-label", "Putar musik");
     }
 });
 
-music.addEventListener("ended", () => {
+music.addEventListener("play", () => {
+    musicLabel.textContent = "Jeda musik";
+    musicBtn.setAttribute("aria-label", "Jeda musik");
+});
+
+music.addEventListener("pause", () => {
     musicLabel.textContent = "Putar musik";
+    musicBtn.setAttribute("aria-label", "Putar musik");
+});
+
+music.addEventListener("error", () => {
+    musicLabel.textContent = "Musik tidak tersedia";
 });
 
 showPage(0);
